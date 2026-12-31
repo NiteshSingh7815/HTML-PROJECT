@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AmazeShop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eaeded;
+            color: #0f1111;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .navbar {
+            background-color: #131921;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 24px;
+            position: sticky;
+            top: 0;
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .logo span {
+            color: #febd69;
+        }
+        .search-bar {
+            display: flex;
+            flex: 1;
+            max-width: 550px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .search-bar input {
+            flex: 1;
+            padding: 9px 12px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+        .search-bar button {
+            background-color: #febd69;
+            border: none;
+            padding: 0 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .search-bar button:hover {
+            background-color: #f3a847;
+        }
+        .cart-link {
+            font-size: 15px;
+            font-weight: bold;
+            padding: 6px 12px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+        }
+        .cart-link:hover {
+            border-color: #ffffff;
+        }
+        .hero {
+            background: linear-gradient(135deg, #232f3e, #131921);
+            color: #ffffff;
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .hero h1 {
+            font-size: 34px;
+            margin-bottom: 18px;
+        }
+        .hero-btn {
+            display: inline-block;
+            background-color: #febd69;
+            color: #131921;
+            font-weight: bold;
+            padding: 12px 28px;
+            border-radius: 6px;
+        }
+        .hero-btn:hover {
+            background-color: #f3a847;
+        }
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 32px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 18px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+        }
+        .img-box {
+            height: 150px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 54px;
+            margin-bottom: 14px;
+        }
+        .card h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        .price {
+            font-size: 19px;
+            font-weight: bold;
+            margin-bottom: 14px;
+        }
+        .btn-cart {
+            width: 100%;
+            background-color: #ffd814;
+            border: 1px solid #fcd200;
+            padding: 10px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .btn-cart:hover {
+            background-color: #f7ca00;
+        }
+        footer {
+            background-color: #131921;
+            color: #dddddd;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            font-size: 13px;
+        }
+        footer a {
+            color: #febd69;
+            font-weight: bold;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 900px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            .navbar {
+                flex-wrap: wrap;
+            }
+            .search-bar {
+                order: 3;
+                flex-basis: 100%;
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            footer {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar" id="top">
+        <a href="#top" class="logo">Amaze<span>Shop</span></a>
+        <form class="search-bar" action="#products">
+            <input type="text" placeholder="Search products...">
+            <button type="submit">Search</button>
+        </form>
+        <a href="#products" class="cart-link">🛒 Cart (0)</a>
+    </header>
+
+    <section class="hero">
+        <h1>Welcome to AmazeShop</h1>
+        <a href="#products" class="hero-btn">Shop Now</a>
+    </section>
+
+    <main class="container" id="products">
+        <h2 class="section-title">Featured Products</h2>
+        <div class="products-grid">
+            <article class="card">
+                <div class="img-box" style="background-color: #e0f2fe;">🎧</div>
+                <h3>Wireless Headphones</h3>
+                <p class="price">₹2,999</p>
+                <button type="button" class="btn-cart">Add to Cart</button>
+            </article>
+            <article class="card">
+                <div class="img-box" style="background-color: #fef3c7;">⌚</div>
+                <h3>Smart Watch</h3>
+                <p class="price">₹1,999</p>
+                <button type="button" class="btn-cart">Add to Cart</button>
+            </article>
+            <article class="card">
+                <div class="img-box" style="background-color: #dcfce7;">🎒</div>
+                <h3>Laptop Backpack</h3>
+                <p class="price">₹1,299</p>
+                <button type="button" class="btn-cart">Add to Cart</button>
+            </article>
+            <article class="card">
+                <div class="img-box" style="background-color: #f3e8ff;">⌨️</div>
+                <h3>Mechanical Keyboard</h3>
+                <p class="price">₹3,499</p>
+                <button type="button" class="btn-cart">Add to Cart</button>
+            </article>
+        </div>
+    </main>
+
+    <footer>
+        <span>© 2026 AmazeShop. All rights reserved.</span>
+        <a href="#top">Back to Top ↑</a>
+    </footer>
+</body>
+</html>
